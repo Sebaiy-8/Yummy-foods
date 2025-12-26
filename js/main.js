@@ -1,58 +1,58 @@
-let rowData = document.getElementById ('rowData');
-let searchContainer = document.getElementById ('searchContainer');
+let rowData = document.getElementById('rowData');
+let searchContainer = document.getElementById('searchContainer');
 let submitBtn;
 
-const $sideNavMenu = $ ('.side-nav-menu');
-const $openCloseIcon = $ ('.open-close-icon');
-const $navTab = $ ('.side-nav-menu .nav-tab');
+const $sideNavMenu = $('.side-nav-menu');
+const $openCloseIcon = $('.open-close-icon');
+const $navTab = $('.side-nav-menu .nav-tab');
 
-let boxWidth = $navTab.width () + 50;
+let boxWidth = $navTab.width() + 50;
 
-function openSideNav () {
-  const linksLength = $ ('.links li').length;
+function openSideNav() {
+  const linksLength = $('.links li').length;
 
-  $sideNavMenu.animate ({left: 0}, 500);
-  $openCloseIcon.removeClass ('fa-align-justify').addClass ('fa-x');
+  $sideNavMenu.animate({ left: 0 }, 500);
+  $openCloseIcon.removeClass('fa-align-justify').addClass('fa-x');
   for (let i = 0; i < linksLength; i++) {
-    $ ('.links li').eq (i).animate ({top: 0}, (i + linksLength) * 100);
+    $('.links li').eq(i).animate({ top: 0 }, (i + linksLength) * 100);
   }
 }
 
-function closeSideNav () {
-  $sideNavMenu.animate ({left: -boxWidth}, 500);
-  $openCloseIcon.removeClass ('fa-x').addClass ('fa-align-justify');
-  $ ('.links li').animate ({top: 300}, 500);
+function closeSideNav() {
+  $sideNavMenu.animate({ left: -boxWidth }, 500);
+  $openCloseIcon.removeClass('fa-x').addClass('fa-align-justify');
+  $('.links li').animate({ top: 300 }, 500);
 }
 
-closeSideNav ();
+closeSideNav();
 
-$openCloseIcon.click (function () {
-  if ($openCloseIcon.hasClass ('fa-x')) {
-    closeSideNav ();
+$openCloseIcon.click(function () {
+  if ($openCloseIcon.hasClass('fa-x')) {
+    closeSideNav();
   } else {
-    openSideNav ();
+    openSideNav();
   }
 });
 
 //declare Api
 
-async function getCategories () {
+async function getCategories() {
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
   searchContainer.innerHTML = '';
 
-  let response = await fetch (
+  let response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/categories.php`
   );
-  response = await response.json ();
+  response = await response.json();
 
-  displayCategories (response.categories);
-  $ ('.inner-loading-screen').fadeOut (200);
+  displayCategories(response.categories);
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-function displayCategories (arr) {
+function displayCategories(arr) {
   let cartoona = '';
 
   for (let i = 0; i < arr.length; i++) {
@@ -63,7 +63,7 @@ function displayCategories (arr) {
                     <div class="meal-layer position-absolute text-center text-black p-2">
                         <h3>${arr[i].strCategory}</h3> 
 
-                        <p>${arr[i].strCategoryDescription.split (' ').slice (0, 20).join (' ')}</p>
+                        <p>${arr[i].strCategoryDescription.split(' ').slice(0, 20).join(' ')}</p>
                     </div>
                 </div>
         </div>
@@ -75,40 +75,40 @@ function displayCategories (arr) {
 
 // -----------------------------------------------------^
 
-async function getCategoryMeals (category) {
+async function getCategoryMeals(category) {
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
-  let response = await fetch (
+  let response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`
   );
-  response = await response.json ();
+  response = await response.json();
 
-  displayMeals (response.meals.slice (0, 20));
-  $ ('.inner-loading-screen').fadeOut (200);
+  displayMeals(response.meals.slice(0, 20));
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-async function getArea () {
+async function getArea() {
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
   searchContainer.innerHTML = '';
 
-  let respone = await fetch (
+  let respone = await fetch(
     `https://www.themealdb.com/api/json/v1/1/list.php?a=list`
   );
-  respone = await respone.json ();
+  respone = await respone.json();
   // console.log (respone.meals);
 
-  displayArea (respone.meals);
-  $ ('.inner-loading-screen').fadeOut (200);
+  displayArea(respone.meals);
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-function displayArea (arr) {
+function displayArea(arr) {
   let cartoona = '';
 
   for (let i = 0; i < arr.length; i++) {
@@ -127,40 +127,40 @@ function displayArea (arr) {
 
 // -----------------------------------------------------^
 
-async function getAreaMeals (area) {
+async function getAreaMeals(area) {
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
-  let response = await fetch (
+  let response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/filter.php?a=${area}`
   );
-  response = await response.json ();
+  response = await response.json();
 
-  displayMeals (response.meals.slice (0, 20));
-  $ ('.inner-loading-screen').fadeOut (200);
+  displayMeals(response.meals.slice(0, 20));
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-async function getIngredients () {
+async function getIngredients() {
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
   searchContainer.innerHTML = '';
 
-  let respone = await fetch (
+  let respone = await fetch(
     `https://www.themealdb.com/api/json/v1/1/list.php?i=list`
   );
-  respone = await respone.json ();
+  respone = await respone.json();
   // console.log (respone.meals);
 
-  displayIngredients (respone.meals.slice (0, 20));
-  $ ('.inner-loading-screen').fadeOut (200);
+  displayIngredients(respone.meals.slice(0, 20));
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-function displayIngredients (arr) {
+function displayIngredients(arr) {
   let cartoona = '';
 
   for (let i = 0; i < arr.length; i++) {
@@ -170,9 +170,9 @@ function displayIngredients (arr) {
                         <i class="fa-solid fa-drumstick-bite fa-4x"></i>
                         <h3>${arr[i].strIngredient}</h3>
                         <p>${arr[i].strDescription
-                             .split (' ')
-                             .slice (0, 20)
-                             .join (' ')}</p>
+        .split(' ')
+        .slice(0, 20)
+        .join(' ')}</p>
                 </div>
         </div>
         `;
@@ -183,22 +183,22 @@ function displayIngredients (arr) {
 
 // -----------------------------------------------------^
 
-async function getIngredientsMeals (ingredients) {
+async function getIngredientsMeals(ingredients) {
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
-  let response = await fetch (
+  let response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/filter.php?i=${ingredients}`
   );
-  response = await response.json ();
+  response = await response.json();
 
-  displayMeals (response.meals.slice (0, 20));
-  $ ('.inner-loading-screen').fadeOut (200);
+  displayMeals(response.meals.slice(0, 20));
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-function displayMeals (arr) {
+function displayMeals(arr) {
   let cartoona = '';
 
   for (let i = 0; i < arr.length; i++) {
@@ -219,25 +219,25 @@ function displayMeals (arr) {
 
 // -----------------------------------------------------^
 
-async function getMealDetails (mealID) {
-  closeSideNav ();
+async function getMealDetails(mealID) {
+  closeSideNav();
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
   searchContainer.innerHTML = '';
-  let respone = await fetch (
+  let respone = await fetch(
     `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealID}`
   );
-  respone = await respone.json ();
+  respone = await respone.json();
 
-  displayMealDetails (respone.meals[0]);
+  displayMealDetails(respone.meals[0]);
 
-  $ ('.inner-loading-screen').fadeOut (200);
+  $('.inner-loading-screen').fadeOut(200);
 }
 
 // -----------------------------------------------------^
 
-function displayMealDetails (meal) {
+function displayMealDetails(meal) {
   searchContainer.innerHTML = '';
 
   let ingredients = ``;
@@ -250,7 +250,7 @@ function displayMealDetails (meal) {
 
   let tags;
   if (meal.strTags) {
-    tags = meal.strTags.split (',');
+    tags = meal.strTags.split(',');
   } else {
     tags = [];
   }
@@ -291,14 +291,14 @@ function displayMealDetails (meal) {
 
 // -----------------------------------------------------^
 // -----------------------------------------------------^
-$ (document).ready (async function () {
-  await searchByName ('');
-  $ ('.loading-screen').fadeOut (100);
-  $ ('body').css ('overflow', 'visible');
+$(document).ready(async function () {
+  await searchByName('');
+  $('.loading-screen').fadeOut(100);
+  $('body').css('overflow', 'visible');
 });
 // -----------------------------------------------------^
 
-function showSearchInputs () {
+function showSearchInputs() {
   searchContainer.innerHTML = `
     <div class="row py-5 my-5">
         <div class="col-md-6 ">
@@ -312,46 +312,46 @@ function showSearchInputs () {
   rowData.innerHTML = '';
 }
 
-async function searchByName (term) {
-  closeSideNav ();
+async function searchByName(term) {
+  closeSideNav();
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
-  let response = await fetch (
+  let response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/search.php?s=${term}`
   );
-  response = await response.json ();
+  response = await response.json();
 
   if (response.meals) {
-    displayMeals (response.meals);
+    displayMeals(response.meals);
   } else {
-    displayMeals ([]);
+    displayMeals([]);
   }
-  $ ('.inner-loading-screen').fadeOut (200);
+  $('.inner-loading-screen').fadeOut(200);
 }
 
-async function searchByFLetter (term) {
-  closeSideNav ();
+async function searchByFLetter(term) {
+  closeSideNav();
   rowData.innerHTML = '';
-  $ ('.inner-loading-screen').fadeIn (200);
+  $('.inner-loading-screen').fadeIn(200);
 
   term == '' ? (term = 'a') : '';
-  let response = await fetch (
+  let response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/search.php?f=${term}`
   );
-  response = await response.json ();
+  response = await response.json();
 
   if (response.meals) {
-    displayMeals (response.meals);
+    displayMeals(response.meals);
   } else {
-    displayMeals ([]);
+    displayMeals([]);
   }
 
-  $ ('.inner-loading-screen').fadeOut (300);
+  $('.inner-loading-screen').fadeOut(300);
 }
 // -----------------------------------------------------^
 
-function showContacts () {
+function showContacts() {
   rowData.innerHTML = `<div class="contact min-vh-100 d-flex justify-content-center align-items-center">
     <div class="container w-75 text-center">
         <div class="row g-4">
@@ -399,36 +399,36 @@ function showContacts () {
         <button id="submitBtn" disabled class="btn btn-outline-danger px-2 mt-3">Submit</button>
     </div>
 </div> `;
-  submitBtn = document.getElementById ('submitBtn');
+  submitBtn = document.getElementById('submitBtn');
 
-  const nameInput = document.getElementById ('nameInput');
-  const emailInput = document.getElementById ('emailInput');
-  const phoneInput = document.getElementById ('phoneInput');
-  const ageInput = document.getElementById ('ageInput');
-  const passwordInput = document.getElementById ('passwordInput');
-  const repasswordInput = document.getElementById ('repasswordInput');
+  const nameInput = document.getElementById('nameInput');
+  const emailInput = document.getElementById('emailInput');
+  const phoneInput = document.getElementById('phoneInput');
+  const ageInput = document.getElementById('ageInput');
+  const passwordInput = document.getElementById('passwordInput');
+  const repasswordInput = document.getElementById('repasswordInput');
 
-  nameInput.addEventListener ('focus', function () {
+  nameInput.addEventListener('focus', function () {
     nameInputTouched = true;
   });
 
-  emailInput.addEventListener ('focus', function () {
+  emailInput.addEventListener('focus', function () {
     emailInputTouched = true;
   });
 
-  phoneInput.addEventListener ('focus', function () {
+  phoneInput.addEventListener('focus', function () {
     phoneInputTouched = true;
   });
 
-  ageInput.addEventListener ('focus', function () {
+  ageInput.addEventListener('focus', function () {
     ageInputTouched = true;
   });
 
-  passwordInput.addEventListener ('focus', function () {
+  passwordInput.addEventListener('focus', function () {
     passwordInputTouched = true;
   });
 
-  repasswordInput.addEventListener ('focus', function () {
+  repasswordInput.addEventListener('focus', function () {
     repasswordInputTouched = true;
   });
 }
@@ -440,118 +440,118 @@ let ageInputTouched = false;
 let passwordInputTouched = false;
 let repasswordInputTouched = false;
 
-function inputsValidation () {
+function inputsValidation() {
   if (nameInputTouched) {
-    const isValid = nameValidation ();
+    const isValid = nameValidation();
 
-    const nameAlert = document.getElementById ('nameAlert');
+    const nameAlert = document.getElementById('nameAlert');
     if (isValid) {
-      nameAlert.classList.replace ('d-block', 'd-none');
+      nameAlert.classList.replace('d-block', 'd-none');
     } else {
-      nameAlert.classList.replace ('d-none', 'd-block');
+      nameAlert.classList.replace('d-none', 'd-block');
     }
   }
 
   if (emailInputTouched) {
-    const isValid = emailValidation ();
-    const emailAlert = document.getElementById ('emailAlert');
+    const isValid = emailValidation();
+    const emailAlert = document.getElementById('emailAlert');
 
-    emailAlert.classList.toggle ('d-block', !isValid);
-    emailAlert.classList.toggle ('d-none', isValid);
+    emailAlert.classList.toggle('d-block', !isValid);
+    emailAlert.classList.toggle('d-none', isValid);
   }
 
   if (phoneInputTouched) {
-    if (phoneValidation ()) {
+    if (phoneValidation()) {
       document
-        .getElementById ('phoneAlert')
-        .classList.replace ('d-block', 'd-none');
+        .getElementById('phoneAlert')
+        .classList.replace('d-block', 'd-none');
     } else {
       document
-        .getElementById ('phoneAlert')
-        .classList.replace ('d-none', 'd-block');
+        .getElementById('phoneAlert')
+        .classList.replace('d-none', 'd-block');
     }
   }
 
   if (ageInputTouched) {
-    if (ageValidation ()) {
+    if (ageValidation()) {
       document
-        .getElementById ('ageAlert')
-        .classList.replace ('d-block', 'd-none');
+        .getElementById('ageAlert')
+        .classList.replace('d-block', 'd-none');
     } else {
       document
-        .getElementById ('ageAlert')
-        .classList.replace ('d-none', 'd-block');
+        .getElementById('ageAlert')
+        .classList.replace('d-none', 'd-block');
     }
   }
 
   if (passwordInputTouched) {
-    if (passwordValidation ()) {
+    if (passwordValidation()) {
       document
-        .getElementById ('passwordAlert')
-        .classList.replace ('d-block', 'd-none');
+        .getElementById('passwordAlert')
+        .classList.replace('d-block', 'd-none');
     } else {
       document
-        .getElementById ('passwordAlert')
-        .classList.replace ('d-none', 'd-block');
+        .getElementById('passwordAlert')
+        .classList.replace('d-none', 'd-block');
     }
   }
   if (repasswordInputTouched) {
-    if (repasswordValidation ()) {
+    if (repasswordValidation()) {
       document
-        .getElementById ('repasswordAlert')
-        .classList.replace ('d-block', 'd-none');
+        .getElementById('repasswordAlert')
+        .classList.replace('d-block', 'd-none');
     } else {
       document
-        .getElementById ('repasswordAlert')
-        .classList.replace ('d-none', 'd-block');
+        .getElementById('repasswordAlert')
+        .classList.replace('d-none', 'd-block');
     }
   }
 
   if (
-    nameValidation () &&
-    emailValidation () &&
-    phoneValidation () &&
-    ageValidation () &&
-    passwordValidation () &&
-    repasswordValidation ()
+    nameValidation() &&
+    emailValidation() &&
+    phoneValidation() &&
+    ageValidation() &&
+    passwordValidation() &&
+    repasswordValidation()
   ) {
-    submitBtn.removeAttribute ('disabled');
+    submitBtn.removeAttribute('disabled');
   } else {
-    submitBtn.setAttribute ('disabled', true);
+    submitBtn.setAttribute('disabled', true);
   }
 }
 
-function nameValidation () {
-  return /^[A-Za-z]{3,10}(\s[A-Za-z]{3,10})?\s?$/.test (
-    document.getElementById ('nameInput').value
+function nameValidation() {
+  return /^[A-Za-z]{3,10}(\s[A-Za-z]{3,10})?\s?$/.test(
+    document.getElementById('nameInput').value
   );
 }
 
-function emailValidation () {
-  return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test (
-    document.getElementById ('emailInput').value
+function emailValidation() {
+  return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(
+    document.getElementById('emailInput').value
   );
 }
 
-function phoneValidation () {
-  return /^[\d\- ]+$/.test (document.getElementById ('phoneInput').value);
+function phoneValidation() {
+  return /^[\d\- ]+$/.test(document.getElementById('phoneInput').value);
 }
 
-function ageValidation () {
-  return /^(1[4-9]|[2-9]\d+)$/.test (
-    document.getElementById ('ageInput').value
+function ageValidation() {
+  return /^(1[4-9]|[2-9]\d+)$/.test(
+    document.getElementById('ageInput').value
   );
 }
 
-function passwordValidation () {
-  return /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/.test (
-    document.getElementById ('passwordInput').value
+function passwordValidation() {
+  return /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/.test(
+    document.getElementById('passwordInput').value
   );
 }
 
-function repasswordValidation () {
+function repasswordValidation() {
   return (
-    document.getElementById ('repasswordInput').value ==
-    document.getElementById ('passwordInput').value
+    document.getElementById('repasswordInput').value ==
+    document.getElementById('passwordInput').value
   );
 }
